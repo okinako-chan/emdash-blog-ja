@@ -529,18 +529,22 @@ const year = new Date().getFullYear();
 				 * Design tokens live in src/styles/tokens.css. Colors are
 				 * defined with light-dark(); these rules pin the scheme when
 				 * the footer switcher sets an explicit choice. With no class,
-				 * color-scheme: light dark follows the OS preference. The
-				 * @supports guard keeps the toggle from forcing dark UA form
-				 * controls on browsers stuck on the plain-light fallback.
+				 * color-scheme: light dark follows the OS preference.
+				 *
+				 * Keep these outside @supports (color: light-dark(...)).
+				 * Lightning CSS lowers light-dark() to --lightningcss-light /
+				 * --lightningcss-dark variables that only a
+				 * prefers-color-scheme media query flips, and it adds those
+				 * variables next to a color-scheme declaration. Inside that
+				 * @supports block it skips them, so the toggle would change
+				 * color-scheme but not the colors.
 				 */
-				@supports (color: light-dark(#000, #fff)) {
-					:root.light {
-						color-scheme: light;
-					}
+				:root.light {
+					color-scheme: light;
+				}
 
-					:root.dark {
-						color-scheme: dark;
-					}
+				:root.dark {
+					color-scheme: dark;
 				}
 
 				html {
